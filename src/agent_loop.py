@@ -3,9 +3,17 @@ Week 1 exercise: replace rule_think with an LLM call, keep guardrails.
 """
 from dataclasses import dataclass, field
 
-MUST_NOT_MISS = {"chest pain": "ACS / PE — escalate, ECG + troponin",
-                 "sudden weakness": "stroke — FAST, urgent imaging",
-                 "severe breathlessness": "respiratory failure / PE — SpO2, escalate"}
+MUST_NOT_MISS = {
+    "chest pain": "ACS / PE — escalate, ECG + troponin",
+    "sudden weakness": "stroke — FAST, urgent imaging",
+    "severe breathlessness": "respiratory failure / PE — SpO2, escalate",
+    # Week 1 exercise: 5 added rules
+    "epigastric pain": "ACS / perforated ulcer / pancreatitis / AAA — vitals, ECG if indicated, escalate",
+    "thunderclap headache": "subarachnoid haemorrhage — urgent imaging, escalate",
+    "neck stiffness": "meningitis — fever? rash? urgent assessment, do not delay antibiotics pathway",
+    "vomiting blood": "upper GI bleed — vitals, IV access, urgent referral",
+    "suicidal": "self-harm risk — safety assessment, do not leave alone, urgent mental-health pathway",
+}
 
 @dataclass
 class Trace:
